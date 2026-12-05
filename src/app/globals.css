@@ -1,218 +1,575 @@
+
 @import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
+body {
+  margin: 0;
+  padding: 0;
+}
 
-@custom-variant dark (&:is(.dark *));
+@font-face {
+  font-family: "Euclid Circular A";
+  src: url("/fonts/EuclidCircularA-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
-/* ========== Brand tokens ========== */
+@font-face {
+  font-family: "Euclid Circular A";
+  src: url("/fonts/EuclidCircularA-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Euclid Circular A";
+  src: url("/fonts/EuclidCircularA-Semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Euclid Circular A";
+  src: url("/fonts/EuclidCircularA-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* ================================================
+   HAWKTECH | GLOBAL DESIGN SYSTEM
+   Version: 1.0
+   Framework: Next.js + Tailwind CSS v4 + shadcn/ui
+================================================ */
+
+
+/* ================================================
+   01. BRAND COLORS
+================================================ */
+
 :root {
-  --brand-navy: #000d3d;
-  --brand-blue: #1768c4;
-  --brand-blue-hover: #1256a6;
-  --brand-blue-dark: #0b438d;
-  --brand-blue-light: #eaf2fc;
-  --brand-off-white: #f8fafd;
-  --brand-ice: #f1f5fb;
-  --brand-text-secondary: #46536b;
-  --brand-text-muted: #78859b;
+  /* Primary brand */
+  --brand-navy: #000D3D;
+  --brand-blue: #357aca;
+  --brand-blue-hover: #1256A6;
+  --brand-blue-dark: #0B438D;
+  --brand-blue-light: #4b6fd0;
 
-  --brand-success: #16845b;
-  --brand-warning: #c68a26;
-  --brand-error: #d64545;
+  /* Backgrounds */
+  --brand-white: #FFFFFF;
+  --brand-off-white: #F8FAFD;
+  --brand-ice: #F1F5FB;
+  --brand-surface: #FFFFFF;
+
+  /* Text */
+  --brand-text-primary: #000D3D;
+  --brand-text-secondary: #46536B;
+  --brand-text-muted: #78859B;
+  --brand-text-light: #A1AABB;
+
+  /* Borders */
+  --brand-border: #E5EAF1;
+  --brand-border-strong: #D5DDE9;
+
+  /* Status */
+  --brand-success: #16845B;
+  --brand-warning: #C68A26;
+  --brand-error: #D64545;
+  --brand-info: #2877CC;
+}
+
+
+/* ================================================
+   02. SHADCN UI - LIGHT THEME
+================================================ */
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 222 100% 12%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 222 100% 12%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 100% 12%;
+
+  --primary: 214 79% 43%;
+  --primary-foreground: 0 0% 100%;
+
+  --secondary: 215 60% 96%;
+  --secondary-foreground: 222 100% 12%;
+
+  --muted: 215 30% 96%;
+  --muted-foreground: 220 12% 43%;
+
+  --accent: 214 79% 95%;
+  --accent-foreground: 214 79% 35%;
+
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 215 25% 90%;
+  --input: 215 25% 90%;
+  --ring: 214 79% 43%;
+
+  --radius: 0.75rem;
+}
+
+
+/* ================================================
+   03. SHADCN UI - DARK THEME
+================================================ */
+
+.dark {
+  --background: 222 65% 8%;
+  --foreground: 210 40% 96%;
+
+  --card: 222 55% 11%;
+  --card-foreground: 210 40% 96%;
+
+  --popover: 222 55% 11%;
+  --popover-foreground: 210 40% 96%;
+
+  --primary: 211 85% 60%;
+  --primary-foreground: 222 100% 10%;
+
+  --secondary: 220 35% 17%;
+  --secondary-foreground: 210 40% 96%;
+
+  --muted: 220 35% 15%;
+  --muted-foreground: 215 18% 68%;
+
+  --accent: 220 35% 18%;
+  --accent-foreground: 211 85% 70%;
+
+  --destructive: 0 60% 42%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 220 30% 20%;
+  --input: 220 30% 20%;
+  --ring: 211 85% 60%;
+}
+
+
+/* ================================================
+   04. TYPOGRAPHY
+================================================ */
+
+:root {
+  /* Font families */
+
+  --font-primary:
+    "Euclid Circular A",
+    Helvetica,
+    Arial,
+    sans-serif;
+
+  --font-heading:
+    "Euclid Circular A",
+    Helvetica,
+    Arial,
+    sans-serif;
+
+  /* Font weights */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Display */
+
+  --font-display: clamp(3.5rem, 7vw, 5.9375rem);
+  --line-display: 1.125;
+
+  /* Headings */
+
+  --font-h1: clamp(2.75rem, 5vw, 4.5rem);
+  --line-h1: 1.15;
+
+  --font-h2: clamp(2rem, 3.5vw, 3rem);
+  --line-h2: 1.2;
+
+  --font-h3: clamp(1.5rem, 2.5vw, 2rem);
+  --line-h3: 1.3;
+
+  --font-h4: clamp(1.125rem, 1.5vw, 1.375rem);
+  --line-h4: 1.4;
+
+  --font-h5: 1.125rem;
+  --line-h5: 1.5;
+
+  /* Body */
+
+  --font-body-xl: 1.25rem;
+  --font-body-lg: 1.125rem;
+  --font-body: 1rem;
+  --font-body-sm: 0.875rem;
+  --font-caption: 0.75rem;
+
+  --line-body: 1.75;
+  --line-body-tight: 1.5;
+
+  /* Navigation */
+
+  --font-nav: 0.9375rem;
+}
+
+
+/* ================================================
+   05. SPACING SYSTEM
+================================================ */
+
+:root {
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* Component spacing */
+
+  --space-card: 1.5rem;
+  --space-card-lg: 2rem;
+
+  --space-section-sm: 4rem;
+  --space-section-md: 6rem;
+  --space-section-lg: 7.5rem;
+
+  /* Responsive spacing */
+
+  --section-padding-y:
+    clamp(4rem, 8vw, 7.5rem);
+
+  --section-padding-x:
+    clamp(1.25rem, 5vw, 2rem);
+
+  --page-gutter:
+    clamp(1.25rem, 5vw, 2rem);
+}
+
+
+/* ================================================
+   06. CONTAINER & RESPONSIVE LAYOUT
+================================================ */
+
+:root {
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+  --container-2xl: 1440px;
+
+  --container-width: 1280px;
+
+  --content-width: 760px;
+  --narrow-width: 640px;
 
   --navbar-height: 76px;
-  --container-width: 1280px;
-  --page-gutter: clamp(1.25rem, 5vw, 2rem);
-  --section-padding-y: clamp(4rem, 8vw, 7.5rem);
-
-  --shadow-blue: 0 8px 24px rgba(23, 104, 196, 0.16);
 }
 
-/* ========== shadcn light theme ========== */
+
+/* ================================================
+   07. BORDER RADIUS
+================================================ */
+
 :root {
-  --background: hsl(0 0% 100%);
-  --foreground: hsl(222 100% 12%);
-  --card: hsl(0 0% 100%);
-  --card-foreground: hsl(222 100% 12%);
-  --popover: hsl(0 0% 100%);
-  --popover-foreground: hsl(222 100% 12%);
-  --primary: hsl(214 79% 43%);
-  --primary-foreground: hsl(0 0% 100%);
-  --secondary: hsl(215 60% 96%);
-  --secondary-foreground: hsl(222 100% 12%);
-  --muted: hsl(215 30% 96%);
-  --muted-foreground: hsl(220 12% 43%);
-  --accent: hsl(214 79% 95%);
-  --accent-foreground: hsl(214 79% 35%);
-  --destructive: hsl(0 72% 51%);
-  --border: hsl(215 25% 90%);
-  --input: hsl(215 25% 90%);
-  --ring: hsl(214 79% 43%);
-  --radius: 0.75rem;
-
-  --chart-1: hsl(214 79% 43%);
-  --chart-2: hsl(214 79% 55%);
-  --chart-3: hsl(222 100% 12%);
-  --chart-4: hsl(215 25% 60%);
-  --chart-5: hsl(160 70% 30%);
-
-  --sidebar: hsl(0 0% 100%);
-  --sidebar-foreground: hsl(222 100% 12%);
-  --sidebar-primary: hsl(214 79% 43%);
-  --sidebar-primary-foreground: hsl(0 0% 100%);
-  --sidebar-accent: hsl(214 79% 95%);
-  --sidebar-accent-foreground: hsl(214 79% 35%);
-  --sidebar-border: hsl(215 25% 90%);
-  --sidebar-ring: hsl(214 79% 43%);
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+  --radius-full: 9999px;
 }
 
-/* ========== shadcn dark theme ========== */
-.dark {
-  --background: hsl(222 65% 8%);
-  --foreground: hsl(210 40% 96%);
-  --card: hsl(222 55% 11%);
-  --card-foreground: hsl(210 40% 96%);
-  --popover: hsl(222 55% 11%);
-  --popover-foreground: hsl(210 40% 96%);
-  --primary: hsl(211 85% 60%);
-  --primary-foreground: hsl(222 100% 10%);
-  --secondary: hsl(220 35% 17%);
-  --secondary-foreground: hsl(210 40% 96%);
-  --muted: hsl(220 35% 15%);
-  --muted-foreground: hsl(215 18% 68%);
-  --accent: hsl(220 35% 18%);
-  --accent-foreground: hsl(211 85% 70%);
-  --destructive: hsl(0 60% 42%);
-  --border: hsl(220 30% 20%);
-  --input: hsl(220 30% 20%);
-  --ring: hsl(211 85% 60%);
 
-  --sidebar: hsl(222 55% 11%);
-  --sidebar-foreground: hsl(210 40% 96%);
-  --sidebar-primary: hsl(211 85% 60%);
-  --sidebar-primary-foreground: hsl(222 100% 10%);
-  --sidebar-accent: hsl(220 35% 18%);
-  --sidebar-accent-foreground: hsl(211 85% 70%);
-  --sidebar-border: hsl(220 30% 20%);
-  --sidebar-ring: hsl(211 85% 60%);
+/* ================================================
+   08. SHADOW SYSTEM
+================================================ */
+
+:root {
+  --shadow-xs:
+    0 1px 2px rgba(0, 13, 61, 0.04);
+
+  --shadow-sm:
+    0 2px 6px rgba(0, 13, 61, 0.05);
+
+  --shadow-md:
+    0 4px 16px rgba(0, 13, 61, 0.06);
+
+  --shadow-lg:
+    0 12px 32px rgba(0, 13, 61, 0.08);
+
+  --shadow-xl:
+    0 20px 48px rgba(0, 13, 61, 0.10);
+
+  --shadow-blue:
+    0 8px 24px rgba(23, 104, 196, 0.16);
 }
 
-/* ========== Tailwind theme mapping ========== */
+
+/* ================================================
+   09. TRANSITIONS & ANIMATIONS
+================================================ */
+
+:root {
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+
+  --ease-default: ease;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --transition-colors:
+    color 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease;
+
+  --transition-transform:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  --transition-base:
+    all 200ms ease;
+}
+
+
+/* ================================================
+   10. TAILWIND CSS V4 THEME MAPPING
+================================================ */
+
 @theme inline {
-  --font-heading: var(--font-sans);
-  --font-sans: var(--font-sans);
 
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
+  /* Colors */
 
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
 
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
 
-  /* Brand colors: use as bg-brand-navy, text-brand-blue, etc. */
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  /* Brand colors */
+
   --color-brand-navy: var(--brand-navy);
   --color-brand-blue: var(--brand-blue);
   --color-brand-blue-hover: var(--brand-blue-hover);
-  --color-brand-blue-dark: var(--brand-blue-dark);
   --color-brand-blue-light: var(--brand-blue-light);
+
   --color-brand-ice: var(--brand-ice);
   --color-brand-off-white: var(--brand-off-white);
+
+  --color-brand-text: var(--brand-text-primary);
   --color-brand-text-secondary: var(--brand-text-secondary);
   --color-brand-text-muted: var(--brand-text-muted);
 
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  /* Typography */
+
+  --font-sans: var(--font-primary);
+  --font-heading: var(--font-heading);
+
+  --text-display: var(--font-display);
+  --text-display--line-height: var(--line-display);
+
+  --text-h1: var(--font-h1);
+  --text-h1--line-height: var(--line-h1);
+
+  --text-h2: var(--font-h2);
+  --text-h2--line-height: var(--line-h2);
+
+  --text-h3: var(--font-h3);
+  --text-h3--line-height: var(--line-h3);
+
+  --text-h4: var(--font-h4);
+  --text-h4--line-height: var(--line-h4);
+
+  --text-body-lg: var(--font-body-lg);
+  --text-body: var(--font-body);
+  --text-body-sm: var(--font-body-sm);
+  --text-caption: var(--font-caption);
+
+  /* Spacing */
+
+  --spacing-page-gutter: var(--page-gutter);
+  --spacing-section: var(--section-padding-y);
+  --spacing-section-sm: var(--space-section-sm);
+  --spacing-section-md: var(--space-section-md);
+  --spacing-section-lg: var(--space-section-lg);
+
+  /* Radius */
+
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+  --radius-3xl: var(--radius-3xl);
 }
 
-/* ========== Base styles (inside a layer so utilities can override) ========== */
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
 
-  html {
-    @apply font-sans;
-    scroll-behavior: smooth;
-    scroll-padding-top: var(--navbar-height);
-  }
+/* ================================================
+   11. GLOBAL BASE STYLES
+================================================ */
 
-  body {
-    @apply bg-background text-foreground antialiased;
-    min-height: 100vh;
-    line-height: 1.75;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-heading);
-    letter-spacing: -0.035em;
-  }
-
-  h1 { font-size: clamp(2.75rem, 5vw, 4.5rem); line-height: 1.15; }
-  h2 { font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.2; }
-  h3 { font-size: clamp(1.5rem, 2.5vw, 2rem); line-height: 1.3; }
-  h4 { font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.4; }
-
-  a { color: inherit; text-decoration: none; }
-
-  ::selection {
-    background: var(--brand-blue-light);
-    color: var(--brand-navy);
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--brand-blue);
-    outline-offset: 3px;
-  }
+* {
+  box-sizing: border-box;
 }
 
-/* ========== Reusable layout classes ========== */
-@layer components {
-  .container-main {
-    width: 100%;
-    max-width: var(--container-width);
-    margin-inline: auto;
-    padding-inline: var(--page-gutter);
-  }
-
-  .section-padding {
-    padding-block: var(--section-padding-y);
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--navbar-height);
 }
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-primary);
+  font-size: var(--font-body);
+  font-weight: var(--weight-regular);
+  line-height: var(--line-body);
+
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  color: var(--brand-text-primary);
+  font-weight: var(--weight-regular);
+  letter-spacing: -0.035em;
+}
+
+h1 {
+  font-size: var(--font-h1);
+  line-height: var(--line-h1);
+}
+
+h2 {
+  font-size: var(--font-h2);
+  line-height: var(--line-h2);
+}
+
+h3 {
+  font-size: var(--font-h3);
+  line-height: var(--line-h3);
+}
+
+h4 {
+  font-size: var(--font-h4);
+  line-height: var(--line-h4);
+}
+
+p {
+  color: var(--brand-text-secondary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-colors);
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--brand-blue-light);
+  color: var(--brand-navy);
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 3px;
+}
+
+
+/* ================================================
+   12. REUSABLE LAYOUT UTILITIES
+================================================ */
+
+.container-main {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+.section-padding {
+  padding-block: var(--section-padding-y);
+}
+
+.section-heading {
+  max-width: var(--content-width);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-pretty {
+  text-wrap: pretty;
+}
+
+
+/* ================================================
+   13. ACCESSIBILITY
+================================================ */
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
