@@ -1,21 +1,27 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
-import CurrentYear from "./CurrentYear";
+import {
+  ABOUT_ROUTE,
+  CONTACT_ROUTE,
+  HOME_ROUTE,
+  SERVICES_ROUTE,
+  serviceRoute,
+} from "@/constants/routes";
 
 const quickLinks = [
-  { name: "Home", href: "/home" },
-  { name: "About Us", href: "/about" },
-  { name: "Services", href: "/services" },
-  { name: "Contact Us", href: "/contact" },
+  { name: "Home", href: HOME_ROUTE },
+  { name: "About Us", href: ABOUT_ROUTE },
+  { name: "Services", href: SERVICES_ROUTE },
+  { name: "Contact Us", href: CONTACT_ROUTE },
 ];
 
 const serviceLinks = [
-  { name: "Web Development", href: "/services/web-development" },
-  { name: "Mobile App Development", href: "/services/mobile-development" },
-  { name: "Graphic Design", href: "/services/graphic-design" },
-  { name: "Video Editing", href: "/services/video-editing" },
-  { name: "Digital Marketing", href: "/services/digital-marketing" },
+  { name: "Web Development", href: serviceRoute("web-development") },
+  { name: "Mobile App Development", href: serviceRoute("mobile-development") },
+  { name: "Graphic Design", href: serviceRoute("graphic-design") },
+  { name: "Video Editing", href: serviceRoute("video-editing") },
+  { name: "Digital Marketing", href: serviceRoute("digital-marketing") },
 ];
 
 function FooterLink({
@@ -48,7 +54,7 @@ export default function Footer() {
         <div className="grid gap-12 border-white/10 pb-6 md:grid-cols-2 xl:grid-cols-[1.2fr_0.7fr_0.9fr_1fr]">
           <div className="max-w-sm">
             <Link
-              href="/home"
+              href={HOME_ROUTE}
               aria-label="HawkTech home"
               className="justify-self-start"
             >

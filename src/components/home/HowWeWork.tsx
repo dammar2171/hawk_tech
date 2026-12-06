@@ -1,6 +1,7 @@
 
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { CONTACT_ROUTE } from "@/constants/routes";
 
 const steps = [
   {
@@ -85,12 +86,12 @@ export default function HowWeWork() {
         {/* Bottom CTA */}
         <div className="mt-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
           <p className="text-lg font-semibold text-[var(--brand-text-secondary)]">
-            Have a project in mind? Let's make it happen.
+            Have a project in mind? Let&apos;s make it happen.
           </p>
 
           <Link
-            href="/contact"
-            className="group inline-flex w-fit items-center gap-2 font-semibold text-[var(--brand-blue)] transition-all duration-300 hover:gap-3"
+            href={CONTACT_ROUTE}
+            className="inline-flex items-center gap-2 rounded-full bg-[var(--brand-blue)] px-6 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:bg-[var(--brand-navy)]"
           >
             Start a Project
             <ArrowUpRight
