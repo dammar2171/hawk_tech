@@ -161,7 +161,7 @@ export default function Footer() {
           alt="HawkTech"
           width={2172}
           height={200}
-          className="h-20 w-full object-cover object-bottom sm:h-24 lg:h-28"
+          className="h-auto w-full object-contain"
         />
       </div>
     </footer>

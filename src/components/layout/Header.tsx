@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -25,7 +24,6 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 m-0 w-full mt-4 shadow bg-white">
       <div className="mx-auto grid h-20 max-w-[1440px] grid-cols-[auto_1fr_auto] items-center px-6 sm:px-10 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:px-16">
-
         {/* Logo - Left */}
         <Link
           href={HOME_ROUTE}
@@ -52,7 +50,7 @@ export default function Header() {
               href={link.href}
               className="group whitespace-nowrap text-lg font-semibold text-[var(--brand-navy)] xl:text-xl"
             >
-              <span className="relative inline-block transition-colors duration-200 group-hover:text-[var(--brand-blue)]">
+              <span className="relative inline-block transition-colors pb-2 duration-200 group-hover:text-[var(--brand-blue)]">
                 {link.name}
                 <span
                   aria-hidden="true"
@@ -69,7 +67,10 @@ export default function Header() {
             href={CONTACT_ROUTE}
             className="hidden items-center gap-2 rounded-md border border-[var(--brand-blue)] px-5 py-2 text-lg font-bold text-[var(--brand-blue)] transition-colors hover:bg-[var(--brand-blue)] hover:text-white lg:inline-flex"
           >
-            <Phone className="h-6 w-6 text-[var(--brand-blue)]" aria-hidden="true" />
+            <Phone
+              className="h-6 w-6 text-[var(--brand-blue)]"
+              aria-hidden="true"
+            />
             Call Now
           </Link>
 
@@ -95,10 +96,11 @@ export default function Header() {
         id="mobile-navigation"
         aria-hidden={!isMenuOpen}
         inert={!isMenuOpen}
-        className={`grid overflow-hidden bg-white transition-[grid-template-rows,opacity] duration-300 ease-in-out lg:hidden ${isMenuOpen
+        className={`grid overflow-hidden bg-white transition-[grid-template-rows,opacity] duration-300 ease-in-out lg:hidden ${
+          isMenuOpen
             ? "grid-rows-[1fr] opacity-100"
             : "pointer-events-none grid-rows-[0fr] opacity-0"
-          }`}
+        }`}
       >
         <div className="min-h-0 overflow-hidden">
           <div className="mx-auto flex max-w-[1440px] flex-col px-6 py-3 sm:px-10 lg:px-16">
