@@ -550,3 +550,36 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* animation css */
+@keyframes wa-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes wa-ring {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+@keyframes wa-wiggle {
+  0%, 80%, 100% { transform: rotate(0); }
+  84% { transform: rotate(-14deg); }
+  88% { transform: rotate(14deg); }
+  92% { transform: rotate(-8deg); }
+  96% { transform: rotate(6deg); }
+}
+
+.wa-float { animation: wa-float 3s ease-in-out infinite; }
+.wa-ring { animation: wa-ring 2s ease-out infinite; }
+.wa-ring-delay { animation: wa-ring 2s ease-out 1s infinite; }
+.wa-wiggle { animation: wa-wiggle 4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-float,
+  .wa-ring,
+  .wa-ring-delay,
+  .wa-wiggle {
+    animation: none;
+  }
+}
