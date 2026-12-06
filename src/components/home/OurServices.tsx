@@ -1,6 +1,4 @@
 
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
 import ServiceCard from "@/components/services/ServiceCard";
 
 const services = [

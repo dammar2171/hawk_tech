@@ -28,7 +28,7 @@ export default function HeroSection() {
           <div className="mt-9 flex flex-wrap items-center gap-7">
             <Link
               href="/about"
-              className="inline-flex items-center gap-2 rounded-full bg-sky-300 px-7 py-3.5 text-lg font-bold text-white transition-colors hover:bg-[#1945E8]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#1945E8] px-7 py-3.5 text-lg font-bold text-white transition-colors "
             >
               About Us
               <ArrowUpRight size={18} />

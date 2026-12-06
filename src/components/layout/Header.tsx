@@ -44,9 +44,9 @@ export default function Header() {
             <Link
               key={link.name}
               href={link.href}
-              className="group whitespace-nowrap text-lg font-semibold text-[var(--brand-navy)] xl:text-xl"
+              className="group whitespace-nowrap text-lg font-semibold text-[#1945E8] xl:text-xl"
             >
-              <span className="relative inline-block transition-colors duration-200 group-hover:text-[var(--brand-blue)]">
+              <span className="relative inline-block transition-colors duration-200 group-hover:text-[#1945E8]">
                 {link.name}
                 <span
                   aria-hidden="true"
@@ -61,9 +61,9 @@ export default function Header() {
         <div className="flex items-center justify-self-end">
           <Link
             href="/contact"
-            className="hidden items-center gap-2 rounded-md border border-[var(--brand-blue)] px-5 py-2 text-lg font-bold text-[var(--brand-blue)] transition-colors hover:bg-[var(--brand-blue)] hover:text-white lg:inline-flex"
+            className="hidden items-center gap-2 rounded-md border border-[#1945E8] bg-[#1945E8] px-5 py-2 text-lg font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-navy)] lg:inline-flex"
           >
-            <Phone className="h-6 w-6 text-[var(--brand-blue)]" aria-hidden="true" />
+            <Phone className="h-6 w-6 text-white" aria-hidden="true" />
             Call Now
           </Link>
 
@@ -90,8 +90,8 @@ export default function Header() {
         aria-hidden={!isMenuOpen}
         inert={!isMenuOpen}
         className={`grid overflow-hidden bg-white transition-[grid-template-rows,opacity] duration-300 ease-in-out lg:hidden ${isMenuOpen
-            ? "grid-rows-[1fr] opacity-100"
-            : "pointer-events-none grid-rows-[0fr] opacity-0"
+          ? "grid-rows-[1fr] opacity-100"
+          : "pointer-events-none grid-rows-[0fr] opacity-0"
           }`}
       >
         <div className="min-h-0 overflow-hidden">
@@ -116,7 +116,7 @@ export default function Header() {
             <Link
               href="/contact"
               onClick={() => setIsMenuOpen(false)}
-              className="mt-2 rounded-md border border-[var(--brand-blue)] px-3 py-3 text-center text-base font-semibold text-[var(--brand-blue)] hover:bg-[var(--brand-blue)] hover:text-white"
+              className="mt-2 rounded-lg border border-[#1945E8] bg-[#1945E8] px-3 py-3 text-center text-base font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-navy)]"
             >
               Call Now
             </Link>
