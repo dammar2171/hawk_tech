@@ -445,92 +445,94 @@ body {
    11. GLOBAL BASE STYLES
 ================================================ */
 
-* {
-  box-sizing: border-box;
-}
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: var(--navbar-height);
-}
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--navbar-height);
+  }
 
-body {
-  min-height: 100vh;
-  font-family: var(--font-primary);
-  font-size: var(--font-body);
-  font-weight: var(--weight-regular);
-  line-height: var(--line-body);
+  body {
+    min-height: 100vh;
+    font-family: var(--font-primary);
+    font-size: var(--font-body);
+    font-weight: var(--weight-regular);
+    line-height: var(--line-body);
 
-  background-color: hsl(var(--background));
-  color: hsl(var(--foreground));
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
 
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-heading);
-  color: var(--brand-text-primary);
-  font-weight: var(--weight-regular);
-  letter-spacing: -0.035em;
-}
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    color: var(--brand-text-primary);
+    font-weight: var(--weight-regular);
+    letter-spacing: -0.035em;
+  }
 
-h1 {
-  font-size: var(--font-h1);
-  line-height: var(--line-h1);
-}
+  h1 {
+    font-size: var(--font-h1);
+    line-height: var(--line-h1);
+  }
 
-h2 {
-  font-size: var(--font-h2);
-  line-height: var(--line-h2);
-}
+  h2 {
+    font-size: var(--font-h2);
+    line-height: var(--line-h2);
+  }
 
-h3 {
-  font-size: var(--font-h3);
-  line-height: var(--line-h3);
-}
+  h3 {
+    font-size: var(--font-h3);
+    line-height: var(--line-h3);
+  }
 
-h4 {
-  font-size: var(--font-h4);
-  line-height: var(--line-h4);
-}
+  h4 {
+    font-size: var(--font-h4);
+    line-height: var(--line-h4);
+  }
 
-p {
-  color: var(--brand-text-secondary);
-}
+  p {
+    color: var(--brand-text-secondary);
+  }
 
-a {
-  color: inherit;
-  text-decoration: none;
-  transition: var(--transition-colors);
-}
+  a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition-colors);
+  }
 
-button {
-  font: inherit;
-  cursor: pointer;
-}
+  button {
+    font: inherit;
+    cursor: pointer;
+  }
 
-img,
-video,
-svg {
-  display: block;
-  max-width: 100%;
-}
+  img,
+  video,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
 
-::selection {
-  background: var(--brand-blue-light);
-  color: var(--brand-navy);
-}
+  ::selection {
+    background: var(--brand-blue-light);
+    color: var(--brand-navy);
+  }
 
-:focus-visible {
-  outline: 2px solid var(--brand-blue);
-  outline-offset: 3px;
+  :focus-visible {
+    outline: 2px solid var(--brand-blue);
+    outline-offset: 3px;
+  }
 }
 
 
@@ -538,27 +540,29 @@ svg {
    12. REUSABLE LAYOUT UTILITIES
 ================================================ */
 
-.container-main {
-  width: 100%;
-  max-width: var(--container-width);
-  margin-inline: auto;
-  padding-inline: var(--page-gutter);
-}
+@layer components {
+  .container-main {
+    width: 100%;
+    max-width: var(--container-width);
+    margin-inline: auto;
+    padding-inline: var(--page-gutter);
+  }
 
-.section-padding {
-  padding-block: var(--section-padding-y);
-}
+  .section-padding {
+    padding-block: var(--section-padding-y);
+  }
 
-.section-heading {
-  max-width: var(--content-width);
-}
+  .section-heading {
+    max-width: var(--content-width);
+  }
 
-.text-balance {
-  text-wrap: balance;
-}
+  .text-balance {
+    text-wrap: balance;
+  }
 
-.text-pretty {
-  text-wrap: pretty;
+  .text-pretty {
+    text-wrap: pretty;
+  }
 }
 
 
