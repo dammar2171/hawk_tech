@@ -1,11 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight, Check } from "lucide-react";
-import ServiceCard from "@/components/services/ServiceCard";
-import ServiceIcon from "@/components/services/ServiceIcon";
-import { CONTACT_ROUTE } from "@/constants/routes";
 import { getAllServices, getServiceBySlug } from "@/data/services";
 import OtherServices from "@/components/serviceDetails/OtherServices";
 import Faq from "@/components/serviceDetails/Faq";
@@ -13,7 +7,6 @@ import Technologies from "@/components/serviceDetails/Technologies";
 import Process from "@/components/serviceDetails/Process";
 import Hero from "@/components/serviceDetails/Hero";
 import Features from "@/components/serviceDetails/Features";
-import { features } from "process";
 
 interface ServiceDetailPageProps {
   params: Promise<{ slug: string }>;

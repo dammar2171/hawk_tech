@@ -1,7 +1,7 @@
 import type { ServiceFaq } from "@/types/service";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
-import styles from "./Faq.module.css";
+import styles from "../../styles/Faq.module.css";
 
 interface FaqProps {
   faqs: ServiceFaq[];
@@ -20,8 +20,8 @@ export default function Faq({ faqs }: FaqProps) {
               Questions
             </h2>
             <p className="max-w-xl">
-              Welcome to our FAQ section! Here you&apos;ll find quick answers to the
-              most common questions about our services.
+              Welcome to our FAQ section! Here you&apos;ll find quick answers to
+              the most common questions about our services.
             </p>
             <div className="relative mt-2 aspect-[16/10] w-full overflow-hidden rounded-xl">
               <Image
@@ -48,7 +48,9 @@ export default function Faq({ faqs }: FaqProps) {
                     className="shrink-0 text-[var(--brand-blue)] transition-transform duration-300 group-open:rotate-180"
                   />
                 </summary>
-                <p className={`${styles.faqAnswer} mt-3 text-[var(--brand-text-secondary)]`}>
+                <p
+                  className={`${styles.faqAnswer} mt-3 text-[var(--brand-text-secondary)]`}
+                >
                   {faq.answer}
                 </p>
               </details>
