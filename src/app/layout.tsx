@@ -1,9 +1,8 @@
-
 import type { Metadata } from "next";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-
+import FloatingContact from "@/components/layout/FloatingContact";
 
 export const metadata: Metadata = {
   title: {
@@ -41,6 +40,7 @@ export default function RootLayout({
         <Header />
         {children}
         <Footer />
+        <FloatingContact />
       </body>
     </html>
   );
