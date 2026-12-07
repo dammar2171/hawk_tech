@@ -2,6 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
+import { ABOUT_ROUTE, CONTACT_ROUTE } from "@/constants/routes";
 
 export default function HeroSection() {
   return (
@@ -27,18 +28,18 @@ export default function HeroSection() {
 
           <div className="mt-9 flex flex-wrap items-center gap-7">
             <Link
-              href="/about"
-              className="inline-flex items-center gap-2 rounded-full bg-[#1945E8] px-7 py-3.5 text-lg font-bold text-white transition-colors "
+              href={ABOUT_ROUTE}
+              className="inline-flex items-center gap-2 rounded-full bg-sky-300 px-7 py-3.5 text-lg font-bold text-white transition-colors hover:bg-[#1945E8]"
             >
               About Us
               <ArrowUpRight size={18} />
             </Link>
 
             <Link
-              href="/contact"
+              href={CONTACT_ROUTE}
               className="group inline-flex items-center gap-2 text-lg font-bold text-[#07133F] transition-colors hover:text-[#1945E8]"
             >
-              Let's Talk
+              Let&apos;s Talk
               <ArrowUpRight
                 size={24}
                 className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"

@@ -1,6 +1,7 @@
 import ServicesList from "@/components/services/ServicesList";
 import Link from "next/link";
 import { ArrowRight, MessageSquareText } from "lucide-react";
+import { CONTACT_ROUTE } from "@/constants/routes";
 
 const ServicePage = () => {
   return (
@@ -45,7 +46,7 @@ const ServicePage = () => {
               </p>
             </div>
             <Link
-              href="/contact"
+              href={CONTACT_ROUTE}
               className="relative mt-7 inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-white text-brand-blue hover:text-white  px-6 text-sm font-semibold transition-colors hover:bg-brand-blue-light focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:mt-8 lg:mt-0"
             >
               <MessageSquareText className="h-4 w-4" aria-hidden="true" />

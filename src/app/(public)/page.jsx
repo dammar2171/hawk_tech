@@ -1,5 +1,16 @@
-import { redirect } from "next/navigation";
+import AboutSection from "@/components/home/AboutSection";
 
-export default function RootPage() {
-  redirect("/home");
+import HeroSection from "@/components/home/HeroSection";
+import HowWeWork from "@/components/home/HowWeWork";
+import OurServices from "@/components/home/OurServices";
+
+export default function Home() {
+  return (
+    <>
+      <HeroSection />
+      <OurServices />
+      <AboutSection />
+      <HowWeWork />
+    </>
+  );
 }

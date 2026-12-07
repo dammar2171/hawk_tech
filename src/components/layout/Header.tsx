@@ -1,28 +1,32 @@
-
 "use client";
 
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 import { Menu, Phone, X } from "lucide-react";
+import {
+  ABOUT_ROUTE,
+  CONTACT_ROUTE,
+  HOME_ROUTE,
+  SERVICES_ROUTE,
+} from "@/constants/routes";
 
 const navLinks = [
-  { name: "Home", href: "/home" },
-  { name: "About Us", href: "/about" },
-  { name: "Services", href: "/services" },
-  { name: "Contact Us", href: "/contact" },
+  { name: "Home", href: HOME_ROUTE },
+  { name: "About Us", href: ABOUT_ROUTE },
+  { name: "Services", href: SERVICES_ROUTE },
+  { name: "Contact Us", href: CONTACT_ROUTE },
 ];
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 m-0 w-full mt-4 bg-white">
+    <header className="sticky top-0 z-50 m-0 w-full mt-4 shadow bg-white">
       <div className="mx-auto grid h-20 max-w-[1440px] grid-cols-[auto_1fr_auto] items-center px-6 sm:px-10 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:px-16">
-
         {/* Logo - Left */}
         <Link
-          href="/home"
+          href={HOME_ROUTE}
           aria-label="HawkTech home"
           className="justify-self-start"
         >
@@ -46,7 +50,7 @@ export default function Header() {
               href={link.href}
               className="group whitespace-nowrap text-lg font-semibold text-[var(--brand-navy)] xl:text-xl"
             >
-              <span className="relative inline-block transition-colors duration-200 group-hover:text-[#1945E8]">
+              <span className="relative inline-block transition-colors pb-2 duration-200 group-hover:text-[var(--brand-blue)]">
                 {link.name}
                 <span
                   aria-hidden="true"
@@ -60,10 +64,10 @@ export default function Header() {
         {/* call / Mobile Menu - Right */}
         <div className="flex items-center justify-self-end">
           <Link
-            href="/contact"
-            className="hidden items-center gap-2 rounded-md border border-[#1945E8] bg-[#1945E8] px-5 py-2 text-lg font-bold text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-navy)] lg:inline-flex"
+            href={CONTACT_ROUTE}
+            className="hidden items-center gap-2 rounded-md border border-[var(--brand-blue)] px-5 py-2 text-lg font-bold text-[var(--brand-blue)] transition-colors hover:bg-[var(--brand-blue)] hover:text-white lg:inline-flex"
           >
-            <Phone className="h-6 w-6 text-white" aria-hidden="true" />
+            <Phone className="h-6 w-6" aria-hidden="true" />
             Call Now
           </Link>
 
@@ -89,10 +93,11 @@ export default function Header() {
         id="mobile-navigation"
         aria-hidden={!isMenuOpen}
         inert={!isMenuOpen}
-        className={`grid overflow-hidden bg-white transition-[grid-template-rows,opacity] duration-300 ease-in-out lg:hidden ${isMenuOpen
-          ? "grid-rows-[1fr] opacity-100"
-          : "pointer-events-none grid-rows-[0fr] opacity-0"
-          }`}
+        className={`grid overflow-hidden bg-white transition-[grid-template-rows,opacity] duration-300 ease-in-out lg:hidden ${
+          isMenuOpen
+            ? "grid-rows-[1fr] opacity-100"
+            : "pointer-events-none grid-rows-[0fr] opacity-0"
+        }`}
       >
         <div className="min-h-0 overflow-hidden">
           <div className="mx-auto flex max-w-[1440px] flex-col px-6 py-3 sm:px-10 lg:px-16">
@@ -114,7 +119,7 @@ export default function Header() {
             ))}
 
             <Link
-              href="/contact"
+              href={CONTACT_ROUTE}
               onClick={() => setIsMenuOpen(false)}
               className="mt-2 rounded-lg border border-[#1945E8] bg-[#1945E8] px-3 py-3 text-center text-base font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-navy)]"
             >

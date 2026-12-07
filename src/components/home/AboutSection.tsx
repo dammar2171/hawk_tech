@@ -2,6 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { ABOUT_ROUTE } from "@/constants/routes";
 
 export default function AboutSection() {
   return (
@@ -39,8 +40,8 @@ export default function AboutSection() {
             </p>
 
             <Link
-              href="/about"
-              className="group mt-9  font-semibold text-lg inline-flex items-center gap-3 border-b border-[#1945E8] pb-2 text-sm font-semibold text-[var(--brand-navy)] transition-colors hover:text-[#1945E8]"
+              href={ABOUT_ROUTE}
+              className="group inline-flex items-center gap-2 rounded-full border border-[#D7DFEE] px-6 py-3 text-sm font-semibold text-[#07133F] transition-all duration-300 hover:bg-brand-blue-light hover:text-white"
             >
               More About Us
               <ArrowUpRight
