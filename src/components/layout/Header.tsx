@@ -61,7 +61,7 @@ export default function Header() {
           ))}
         </nav>
 
-        {/* Login / Mobile Menu - Right */}
+        {/* call / Mobile Menu - Right */}
         <div className="flex items-center justify-self-end">
           <Link
             href={CONTACT_ROUTE}
@@ -108,7 +108,7 @@ export default function Header() {
                 onClick={() => setIsMenuOpen(false)}
                 className="group rounded-md px-3 py-3 text-lg font-semibold text-[var(--brand-navy)] transition-colors duration-200 hover:bg-[var(--brand-light)]"
               >
-                <span className="relative inline-block transition-colors duration-200 group-hover:text-[var(--brand-blue)]">
+                <span className="relative inline-block transition-colors duration-200 group-hover:text-[#1945E8]">
                   {link.name}
                   <span
                     aria-hidden="true"
@@ -121,7 +121,7 @@ export default function Header() {
             <Link
               href={CONTACT_ROUTE}
               onClick={() => setIsMenuOpen(false)}
-              className="mt-2 rounded-md border border-[var(--brand-blue)] px-3 py-3 text-center text-base font-semibold text-[var(--brand-blue)] hover:bg-[var(--brand-blue)] hover:text-white"
+              className="mt-2 rounded-lg border border-[#1945E8] bg-[#1945E8] px-3 py-3 text-center text-base font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-navy)]"
             >
               Call Now
             </Link>
