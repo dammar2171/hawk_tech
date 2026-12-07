@@ -1,4 +1,3 @@
-import ServiceIcon from "@/components/services/ServiceIcon";
 import type { ServiceFeature } from "@/types/service";
 
 interface FeaturesProps {
@@ -22,36 +21,33 @@ export default function Features({ features, icon }: FeaturesProps) {
             <span className="h-px w-7 bg-[linear-gradient(90deg,var(--brand-blue),transparent)]" />
           </span>
           <h2 className="mt-4 text-balance text-3xl font-semibold tracking-tight text-[var(--brand-navy)] sm:text-4xl">
-            Built to deliver <span className="text-[var(--brand-blue)]">real value</span>
+            Built to deliver{" "}
+            <span className="text-[var(--brand-blue)]">real value</span>
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-pretty text-base leading-7 text-[var(--brand-text-secondary)] sm:text-lg">
             Everything included in this service, designed with care and clarity.
           </p>
         </div>
-
-        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:mt-14 lg:gap-8">
+        <div className="grid sm:grid-cols-1 md:grid-cols-2 mt-12">
           {features.map((feature, index) => (
-            <li
-              key={feature.title}
-              className="group relative rounded-2xl border border-[var(--brand-border)] bg-white/85 p-7 shadow-[0_1px_2px_rgba(0,13,61,0.03)] backdrop-blur-[6px] transition-all duration-300 before:absolute before:inset-x-8 before:top-0 before:h-1 before:origin-left before:scale-x-[0.4] before:rounded-full before:bg-[linear-gradient(90deg,var(--brand-blue),var(--brand-blue-light))] before:opacity-0 before:transition-all before:duration-300 hover:-translate-y-1.5 hover:border-[rgba(53,122,202,0.22)] hover:bg-white hover:shadow-[0_12px_32px_rgba(0,13,61,0.08)] hover:before:scale-x-100 hover:before:opacity-100 sm:p-8"
+            <article
+              key={`${feature.title}-${index}`}
+              className={`group relative flex min-h-[220px] flex-col overflow-hidden border border-[var(--brand-blue)]/10 p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-9 ${
+                index % 4 === 0 || index % 4 === 3
+                  ? "bg-white"
+                  : "bg-brand-blue-light/20"
+              }`}
             >
-              <div className="mb-6 flex items-start justify-between gap-4">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[rgba(53,122,202,0.12)] bg-[linear-gradient(135deg,#eef5ff_0%,#e6effb_100%)] text-[var(--brand-blue)] shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] transition-all duration-300 group-hover:scale-105 group-hover:-rotate-3 group-hover:border-transparent group-hover:bg-[linear-gradient(135deg,var(--brand-blue)_0%,var(--brand-blue-light)_100%)] group-hover:text-white">
-                  <ServiceIcon name={icon} size={24} />
-                </div>
-                <span className="pt-1 text-[13px] font-semibold tracking-[0.08em] text-[var(--brand-text-light)] tabular-nums transition-colors duration-200 group-hover:text-[var(--brand-blue)]">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-              </div>
-              <h3 className="text-xl font-semibold tracking-tight text-[var(--brand-navy)]">
+              <h3 className="text-xl font-semibold tracking-tight text-[var(--brand-navy)] transition-colors group-hover:text-[var(--brand-blue)]">
                 {feature.title}
               </h3>
-              <p className="mt-3 text-[15px] leading-7 text-[var(--brand-text-secondary)]">
+              <p className="mt-3 leading-7 text-[var(--brand-text-secondary)]">
                 {feature.description}
               </p>
-            </li>
+              <span className="pointer-events-none absolute -bottom-10 -right-8 h-28 w-28 rounded-full bg-[var(--brand-blue)]/5 transition-transform duration-300 group-hover:scale-150" />
+            </article>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );

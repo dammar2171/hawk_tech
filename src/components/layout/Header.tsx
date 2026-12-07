@@ -67,10 +67,7 @@ export default function Header() {
             href={CONTACT_ROUTE}
             className="hidden items-center gap-2 rounded-md border border-[var(--brand-blue)] px-5 py-2 text-lg font-bold text-[var(--brand-blue)] transition-colors hover:bg-[var(--brand-blue)] hover:text-white lg:inline-flex"
           >
-            <Phone
-              className="h-6 w-6 text-[var(--brand-blue)]"
-              aria-hidden="true"
-            />
+            <Phone className="h-6 w-6" aria-hidden="true" />
             Call Now
           </Link>
 

@@ -67,14 +67,6 @@ export default function Technologies({ technologies }: TechnologiesProps) {
               A dependable toolkit tailored to the needs of each project.
             </p>
           </div>
-          <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[var(--brand-border)] bg-white px-4 py-2 text-sm font-semibold text-[var(--brand-navy)] shadow-sm">
-            <Layers3
-              size={17}
-              className="text-[var(--brand-blue)]"
-              aria-hidden="true"
-            />
-            {technologies.length} tools
-          </span>
         </div>
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-5">
           {technologies.map((tech) => {
