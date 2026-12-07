@@ -71,8 +71,8 @@ export default function AboutPage() {
   return (
     <main>
       {/* Hero */}
-      <section className="section-padding">
-        <div className="container-main grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+      <section className="section-padding bg-[#F8F9FC] pt-6 sm:pt-10 lg:pt-4">
+        <div className="container-main grid items-center gap-12 lg:grid-cols-12 lg:gap-20">
           <div className="lg:col-span-6">
             <h1 className="max-w-[850px] text-[clamp(2.8rem,5.5vw,5.5rem)] font-medium leading-[1.08] tracking-[-0.055em] text-[#07133F]">
               Technology and creativity, working for your business.
@@ -82,24 +82,15 @@ export default function AboutPage() {
               businesses build their online presence with websites, mobile apps,
               design, video and marketing, all under one roof.
             </p>
-            {/* <div className="mt-8 flex flex-wrap gap-3 font-black">
-              <Link
-                href="/contact"
-                className="group inline-flex items-center gap-2 rounded-full bg-[#1945E8] px-6 py-3 text-body-sm font-medium text-white transition-colors duration-200 hover:bg-brand-blue-hover"
-              >
-                Contact us
-                <ArrowRight
-                  className="size-4 transition-transform duration-300 group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </Link>
+            <div className="mt-8 flex flex-wrap gap-3 font-black">
+
               <Link
                 href="/services"
                 className="inline-flex items-center rounded-full border border-[--brand-navy] px-6 py-3 text-body-sm font-medium text-[#1945E8] transition-colors duration-200 hover:border-[#1945E8] hover:text-[#1945E8]"
               >
                 Our services
               </Link>
-            </div> */}
+            </div>
           </div>
 
           <div className="lg:col-span-6">

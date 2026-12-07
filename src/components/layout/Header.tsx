@@ -44,7 +44,7 @@ export default function Header() {
             <Link
               key={link.name}
               href={link.href}
-              className="group whitespace-nowrap text-lg font-semibold text-[#1945E8] xl:text-xl"
+              className="group whitespace-nowrap text-lg font-semibold text-[var(--brand-navy)] xl:text-xl"
             >
               <span className="relative inline-block transition-colors duration-200 group-hover:text-[#1945E8]">
                 {link.name}
@@ -57,7 +57,7 @@ export default function Header() {
           ))}
         </nav>
 
-        {/* Login / Mobile Menu - Right */}
+        {/* call / Mobile Menu - Right */}
         <div className="flex items-center justify-self-end">
           <Link
             href="/contact"
@@ -103,7 +103,7 @@ export default function Header() {
                 onClick={() => setIsMenuOpen(false)}
                 className="group rounded-md px-3 py-3 text-lg font-semibold text-[var(--brand-navy)] transition-colors duration-200 hover:bg-[var(--brand-light)]"
               >
-                <span className="relative inline-block transition-colors duration-200 group-hover:text-[var(--brand-blue)]">
+                <span className="relative inline-block transition-colors duration-200 group-hover:text-[#1945E8]">
                   {link.name}
                   <span
                     aria-hidden="true"
