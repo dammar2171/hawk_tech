@@ -34,7 +34,7 @@ export default function Hero({ service }: HeroProps) {
             href={CONTACT_ROUTE}
             className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--brand-blue-light)] px-5 py-3 font-semibold text-white transition-colors hover:bg-[var(--brand-blue-hover)] sm:mt-8 sm:px-6"
           >
-            Get a Free Quote
+            Lets start conversation
             <ArrowUpRight size={18} aria-hidden="true" />
           </Link>
         </div>
@@ -50,22 +50,30 @@ export default function Hero({ service }: HeroProps) {
           <div className="absolute left-2 top-2 flex h-24 w-[42%] max-w-32 flex-col items-center justify-center rounded-lg bg-[var(--brand-off-white)] p-2 shadow-lg sm:left-6 sm:top-4 sm:h-32 sm:w-32 sm:p-3 sm:animate-bounce">
             <CalendarDays className="h-5 w-5 text-[var(--brand-blue)] sm:h-[30px] sm:w-[30px]" />
             <h4 className="mt-1 text-base font-bold sm:text-lg">1 Year</h4>
-            <p className="text-center text-[10px] leading-tight sm:text-xs">Years of Experience</p>
+            <p className="text-center text-[10px] leading-tight sm:text-xs">
+              Years of Experience
+            </p>
           </div>
           <div className="absolute right-2 top-2 flex h-24 w-[42%] max-w-32 flex-col items-center justify-center rounded-lg bg-[var(--brand-off-white)] p-2 shadow-lg sm:right-6 sm:top-4 sm:h-32 sm:w-32 sm:p-3 sm:animate-bounce [animation-delay:150ms]">
             <Users className="h-5 w-5 text-[var(--brand-blue)] sm:h-[30px] sm:w-[30px]" />
             <h4 className="mt-1 text-base font-bold sm:text-lg">10 +</h4>
-            <p className="text-center text-[10px] leading-tight sm:text-xs">Happy Clients</p>
+            <p className="text-center text-[10px] leading-tight sm:text-xs">
+              Happy Clients
+            </p>
           </div>
           <div className="absolute bottom-2 left-2 flex h-24 w-[42%] max-w-32 flex-col items-center justify-center rounded-lg bg-[var(--brand-off-white)] p-2 shadow-lg sm:bottom-4 sm:left-6 sm:h-32 sm:w-32 sm:p-3 sm:animate-bounce [animation-delay:300ms]">
             <BriefcaseBusiness className="h-5 w-5 text-[var(--brand-blue)] sm:h-[30px] sm:w-[30px]" />
             <h4 className="mt-1 text-base font-bold sm:text-lg">15 +</h4>
-            <p className="text-center text-[10px] leading-tight sm:text-xs">Successful Projects</p>
+            <p className="text-center text-[10px] leading-tight sm:text-xs">
+              Successful Projects
+            </p>
           </div>
           <div className="absolute bottom-2 right-2 flex h-24 w-[42%] max-w-32 flex-col items-center justify-center rounded-lg bg-[var(--brand-off-white)] p-2 shadow-lg sm:bottom-4 sm:right-6 sm:h-32 sm:w-32 sm:p-3 sm:animate-bounce [animation-delay:450ms]">
             <UserRoundCog className="h-5 w-5 text-[var(--brand-blue)] sm:h-[30px] sm:w-[30px]" />
             <h4 className="mt-1 text-base font-bold sm:text-lg">7 +</h4>
-            <p className="text-center text-[10px] leading-tight sm:text-xs">Team Members &amp; Growing</p>
+            <p className="text-center text-[10px] leading-tight sm:text-xs">
+              Team Members &amp; Growing
+            </p>
           </div>
         </div>
       </div>
