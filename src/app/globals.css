@@ -1,5 +1,8 @@
 
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
 body {
   margin: 0;
   padding: 0;
@@ -120,6 +123,21 @@ body {
   --border: 220 30% 20%;
   --input: 220 30% 20%;
   --ring: 211 85% 60%;
+
+  /* Brand surfaces/text for dark mode */
+  --brand-white: #0F172A;
+  --brand-navy: #B8C5D9;
+  --brand-off-white: #0B1222;
+  --brand-ice: #111B2E;
+  --brand-surface: #111B2E;
+
+  --brand-text-primary: #E7EDF7;
+  --brand-text-secondary: #B8C5D9;
+  --brand-text-muted: #8FA0B8;
+  --brand-text-light: #6F819A;
+
+  --brand-border: #22314A;
+  --brand-border-strong: #334766;
 }
 
 
@@ -502,6 +520,10 @@ body {
   :focus-visible {
     outline: 2px solid var(--brand-blue);
     outline-offset: 3px;
+  }
+
+  .dark {
+    color-scheme: dark;
   }
 }
 

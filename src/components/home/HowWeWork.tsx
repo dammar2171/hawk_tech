@@ -32,7 +32,7 @@ const steps = [
 
 export default function HowWeWork() {
   return (
-    <section className="section-padding overflow-hidden bg-[var(--brand-light)]">
+    <section className="section-padding overflow-hidden bg-[var(--brand-off-white)]">
       <div className="container-main">
         {/* Section Heading */}
         <div className="mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -43,7 +43,7 @@ export default function HowWeWork() {
 
             <h2 className="text-h2 max-w-xl text-[var(--brand-navy)]">
               A clear process.{" "}
-              <span className="text-[#1945E8]">
+              <span className="text-[var(--brand-blue)]">
                 Meaningful results.
               </span>
             </h2>

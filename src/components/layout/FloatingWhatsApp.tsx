@@ -3,14 +3,14 @@ import { MessageCircle } from "lucide-react";
 export default function WhatsAppButton() {
   return (
     <a
-      href="https://wa.me/9779800000000?text=Hello%20HawkTech"
+      href="https://wa.me/9779747968501?text=Hello%20HawkTech"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"
       className="wa-float group fixed bottom-6 right-6 z-50 flex items-center gap-3"
     >
       {/* Tooltip label */}
-      <span className="pointer-events-none translate-x-3 whitespace-nowrap rounded-full bg-white px-4 py-2 text-sm font-semibold text-gray-800 opacity-0 shadow-lg transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100">
+      <span className="pointer-events-none translate-x-3 whitespace-nowrap rounded-full bg-[var(--brand-surface)] px-4 py-2 text-sm font-semibold text-[var(--brand-text-primary)] opacity-0 shadow-lg ring-1 ring-[var(--brand-border)] transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100">
         Chat with us 👋
       </span>
 
@@ -27,7 +27,7 @@ export default function WhatsAppButton() {
         />
 
         {/* Main circle */}
-        <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#4ADE80] to-[#16A34A] text-white shadow-[0_8px_24px_rgba(37,211,102,0.5)] ring-4 ring-white/30 transition-transform duration-300 group-hover:scale-110">
+        <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#4ADE80] to-[#16A34A] text-white shadow-[0_8px_24px_rgba(37,211,102,0.5)] ring-4 ring-[var(--brand-surface)]/70 transition-transform duration-300 group-hover:scale-110">
           <MessageCircle
             className="wa-wiggle h-7 w-7"
             fill="currentColor"

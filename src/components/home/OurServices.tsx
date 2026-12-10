@@ -10,10 +10,7 @@ export default function OurServices() {
         {/* Section Heading */}
         <div className="mb-12 flex flex-col items-center gap-6 text-center">
           <div className="max-w-2xl">
-            <p
-              className="mb-8 text-xl font-bold uppercase tracking-[0.15em] text-[#1945E8]"
-              style={{ color: "#1945E8" }}
-            >
+            <p className="mb-8 text-xl font-bold uppercase tracking-[0.15em] text-[var(--brand-blue)]">
               Our Services
             </p>
 

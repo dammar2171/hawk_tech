@@ -6,27 +6,27 @@ import { ABOUT_ROUTE } from "@/constants/routes";
 
 export default function AboutSection() {
   return (
-    <section className="section-padding overflow-hidden bg-[#F8F9FC]">
+    <section className="section-padding overflow-hidden bg-[var(--brand-off-white)]">
       <div className="container-main">
 
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
 
           {/* Left: Content */}
           <div>
-            <p className="mb-6 text-xl font-semibold uppercase tracking-[0.15em] text-[#1945E8]">
+            <p className="mb-6 text-xl font-semibold uppercase tracking-[0.15em] text-[var(--brand-blue)]">
               Who We Are
             </p>
 
             <h2 className="max-w-xl text-h2 font-semibold leading-tight tracking-tight text-[var(--brand-navy)]">
               A team bringing technology and{" "}
-              <span className="text-[#1945E8]">
+              <span className="text-[var(--brand-blue)]">
                 creativity
               </span>{" "}
               together.
             </h2>
 
             <p className="mt-7 max-w-xl text-lg font-semibold leading-8 text-[var(--brand-text-secondary)]">
-              <span className="text-[#1945E8] text-lg font-bold">HawkTech </span>  is a technology and creative solutions company
+              <span className="text-lg font-bold text-[var(--brand-blue)]">HawkTech </span>  is a technology and creative solutions company
               focused on helping businesses build their digital presence.
               We combine development, design and digital expertise to turn
               ideas into practical solutions.
@@ -41,7 +41,7 @@ export default function AboutSection() {
 
             <Link
               href={ABOUT_ROUTE}
-              className="group inline-flex items-center gap-2 rounded-full border border-[#D7DFEE] px-6 py-3 text-sm font-semibold text-[#07133F] transition-all duration-300 hover:bg-brand-blue-light hover:text-white"
+              className="group inline-flex items-center gap-2 rounded-full border border-[var(--brand-border-strong)] px-6 py-3 text-sm font-semibold text-[var(--brand-navy)] transition-all duration-300 hover:bg-[var(--brand-blue)] hover:text-white"
             >
               More About Us
               <ArrowUpRight

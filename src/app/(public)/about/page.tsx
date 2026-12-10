@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight,
-  ArrowUpRight,
   Globe,
   Megaphone,
   PenTool,
@@ -11,6 +9,7 @@ import {
   Video,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import Cta from "@/components/services/Cta";
 
 export const metadata: Metadata = {
   title: "About Us | HawkTech",
@@ -27,27 +26,32 @@ interface Offering {
 const offerings: Offering[] = [
   {
     title: "Web Development",
-    description: "Fast, responsive websites and web applications built around your business.",
+    description:
+      "Fast, responsive websites and web applications built around your business.",
     icon: Globe,
   },
   {
     title: "Mobile App Development",
-    description: "Mobile apps that are simple to use and ready to grow with your audience.",
+    description:
+      "Mobile apps that are simple to use and ready to grow with your audience.",
     icon: Smartphone,
   },
   {
     title: "Graphic Design",
-    description: "Logos, branding and visuals that make your business look as good as it is.",
+    description:
+      "Logos, branding and visuals that make your business look as good as it is.",
     icon: PenTool,
   },
   {
     title: "Video Editing",
-    description: "Clean, engaging edits for promotions, social media and brand stories.",
+    description:
+      "Clean, engaging edits for promotions, social media and brand stories.",
     icon: Video,
   },
   {
     title: "Digital Marketing",
-    description: "Practical online marketing that helps the right people find you.",
+    description:
+      "Practical online marketing that helps the right people find you.",
     icon: Megaphone,
   },
 ];
@@ -71,22 +75,21 @@ export default function AboutPage() {
   return (
     <main>
       {/* Hero */}
-      <section className="section-padding bg-[#F8F9FC] pt-6 sm:pt-10 lg:pt-4">
+      <section className="section-padding bg-[var(--brand-off-white)] pt-6 sm:pt-10 lg:pt-4">
         <div className="container-main grid items-center gap-12 lg:grid-cols-12 lg:gap-20">
           <div className="lg:col-span-6">
-            <h1 className="max-w-[850px] text-[clamp(2.8rem,5.5vw,5.5rem)] font-medium leading-[1.08] tracking-[-0.055em] text-[#07133F]">
+            <h1 className="max-w-[850px] text-[clamp(2.8rem,5.5vw,5.5rem)] font-medium leading-[1.08] tracking-[-0.055em] text-[var(--brand-navy)]">
               Technology and creativity, working for your business.
             </h1>
             <p className="mt-6 max-w-xl text-pretty text-body-lg font-black">
-              HawkTech is a new IT solutions and digital services company. We help
-              businesses build their online presence with websites, mobile apps,
-              design, video and marketing, all under one roof.
+              HawkTech is a new IT solutions and digital services company. We
+              help businesses build their online presence with websites, mobile
+              apps, design, video and marketing, all under one roof.
             </p>
             <div className="mt-8 flex flex-wrap gap-3 font-black">
-
               <Link
                 href="/services"
-                className="inline-flex items-center rounded-full border border-[--brand-navy] px-6 py-3 text-body-sm font-medium text-[#1945E8] transition-colors duration-200 hover:border-[#1945E8] hover:text-[#1945E8]"
+                className="inline-flex items-center rounded-full border border-[var(--brand-navy)] px-6 py-3 text-body-sm font-medium text-[var(--brand-blue)] transition-colors duration-200 hover:border-[var(--brand-blue)] hover:text-[var(--brand-blue)]"
               >
                 Our services
               </Link>
@@ -109,12 +112,18 @@ export default function AboutPage() {
       </section>
 
       {/* Mission */}
-      <section className="section-padding bg-brand-navy" aria-labelledby="mission-heading">
+      <section
+        className="section-padding bg-brand-navy"
+        aria-labelledby="mission-heading"
+      >
         <div className="container-main grid gap-8 lg:grid-cols-12 lg:gap-16">
           <h2
             id="mission-heading"
             className="lg:col-span-4"
-            style={{ color: "var(--brand-white)", fontWeight: "var(--weight-medium)" }}
+            style={{
+              color: "var(--brand-white)",
+              fontWeight: "var(--weight-medium)",
+            }}
           >
             Why we started
           </h2>
@@ -123,13 +132,14 @@ export default function AboutPage() {
             style={{ color: "rgba(255,255,255,0.78)" }}
           >
             <p style={{ color: "inherit" }}>
-              Many businesses need a website, an app, a brand and a marketing plan,
-              and end up coordinating several different providers to get them.
+              Many businesses need a website, an app, a brand and a marketing
+              plan, and end up coordinating several different providers to get
+              them.
             </p>
             <p style={{ color: "inherit" }}>
               HawkTech brings these services together. One team understands your
-              goals and delivers work that looks consistent and works well,
-              from the first sketch to launch and beyond.
+              goals and delivers work that looks consistent and works well, from
+              the first sketch to launch and beyond.
             </p>
           </div>
         </div>
@@ -142,13 +152,17 @@ export default function AboutPage() {
             <div className="lg:sticky lg:top-[calc(var(--navbar-height)+2rem)]">
               <h2
                 id="what-we-do-heading"
-                className="text-balance text-[#1945E8]"
+                className="text-balance text-[var(--brand-blue)]"
                 style={{ fontWeight: "var(--weight-medium)" }}
               >
                 What we do
               </h2>
-              <p className="mt-5 max-w-sm text-pretty font-normal text-body-lg" style={{ color: "var(--brand-text-secondary)" }}>
-                HawkTech offers a range of services designed to help your business thrive in the digital landscape.
+              <p
+                className="mt-5 max-w-sm text-pretty font-normal text-body-lg"
+                style={{ color: "var(--brand-text-secondary)" }}
+              >
+                HawkTech offers a range of services designed to help your
+                business thrive in the digital landscape.
               </p>
             </div>
           </div>
@@ -166,7 +180,10 @@ export default function AboutPage() {
                   <span className="min-w-0 flex-1">
                     <span
                       className="block text-brand-navy"
-                      style={{ fontSize: "var(--font-h5)", fontWeight: "var(--weight-semibold)" }}
+                      style={{
+                        fontSize: "var(--font-h5)",
+                        fontWeight: "var(--weight-semibold)",
+                      }}
                     >
                       {title}
                     </span>
@@ -177,7 +194,6 @@ export default function AboutPage() {
                       {description}
                     </span>
                   </span>
-
                 </Link>
               </li>
             ))}
@@ -186,7 +202,10 @@ export default function AboutPage() {
       </section>
 
       {/* Principles */}
-      <section className="section-padding bg-brand-ice" aria-labelledby="principles-heading">
+      <section
+        className="section-padding bg-brand-ice"
+        aria-labelledby="principles-heading"
+      >
         <div className="container-main">
           <h2
             id="principles-heading"
@@ -198,12 +217,12 @@ export default function AboutPage() {
           <div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8 lg:gap-12">
             {principles.map((item, index) => (
               <div key={item.title} className="pt-6">
-                <p className="text-6xl font-bold tabular-nums text-[#1945E8]">
+                <p className="text-6xl font-bold tabular-nums text-[var(--brand-blue)]">
                   {String(index + 1).padStart(2, "0")}
                 </p>
                 <h3
                   className="mt-2 font-bold text-2xl mt-4"
-                // style={{ fontSize: "var(--font-h4)", fontWeight: "var(--weight-medium)" }}
+                  // style={{ fontSize: "var(--font-h4)", fontWeight: "var(--weight-medium)" }}
                 >
                   {item.title}
                 </h3>
@@ -215,35 +234,7 @@ export default function AboutPage() {
       </section>
 
       {/* CTA */}
-      <section className="section-padding" aria-labelledby="about-cta-heading">
-        <div className="container-main">
-          <div className="flex flex-col items-start justify-between gap-8 rounded-3xl bg-brand-navy p-8 sm:p-12 md:flex-row md:items-center lg:p-16">
-            <div className="max-w-xl">
-              <h2
-                id="about-cta-heading"
-                className="text-balance"
-                style={{ color: "var(--brand-white)", fontWeight: "var(--weight-medium)" }}
-              >
-                Have a project in mind?
-              </h2>
-              <p className="mt-4" style={{ color: "rgba(255,255,255,0.78)" }}>
-                Tell us what you want to build. We will get back to you and talk
-                through the best way to make it happen.
-              </p>
-            </div>
-            <Link
-              href="/contact"
-              className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-7 py-3.5 text-body-sm font-medium text-brand-navy transition-colors duration-200 hover:bg-brand-ice"
-            >
-              Get in touch
-              <ArrowRight
-                className="size-4 transition-transform duration-300 group-hover:translate-x-1"
-                aria-hidden="true"
-              />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <Cta />
     </main>
   );
 }

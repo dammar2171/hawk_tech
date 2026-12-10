@@ -4,8 +4,12 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FloatingContact from "@/components/layout/FloatingContact";
 import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
+import { ThemeProvider } from "@/components/layout/ThemeProvider";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://hawktech.com",
+  ),
   title: {
     default: "HawkTech | IT Solutions",
     template: "%s | HawkTech",
@@ -30,19 +34,35 @@ export const metadata: Metadata = {
   },
 };
 
+const themeInitScript = `
+(() => {
+  try {
+    const stored = localStorage.getItem("hawktech-theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const dark = stored ? stored === "dark" : prefersDark;
+    document.documentElement.classList.toggle("dark", dark);
+  } catch {}
+})();
+`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning data-scroll-behavior="smooth">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body suppressHydrationWarning>
-        <Header />
-        {children}
-        <Footer />
-        <FloatingContact />
-        <FloatingWhatsApp />
+        <ThemeProvider>
+          <Header />
+          {children}
+          <Footer />
+          <FloatingContact />
+          <FloatingWhatsApp />
+        </ThemeProvider>
       </body>
     </html>
   );

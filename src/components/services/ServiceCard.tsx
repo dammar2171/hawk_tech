@@ -16,7 +16,7 @@ export default function ServiceCard({ service }: ServiceCardProps) {
     <Link
       href={href}
       aria-label={`View ${title} service`}
-      className="group flex h-full flex-col overflow-hidden rounded-xl border border-[var(--brand-border)] bg-white transition-all duration-300 hover:border-[var(--brand-blue)] hover:shadow-lg"
+      className="group flex h-full flex-col overflow-hidden rounded-xl border border-[var(--brand-border)] bg-[var(--brand-surface)] transition-all duration-300 hover:border-[var(--brand-blue)] hover:shadow-lg"
     >
       <div className="relative aspect-[5/3] overflow-hidden bg-[var(--brand-ice)]">
         <Image
@@ -29,7 +29,7 @@ export default function ServiceCard({ service }: ServiceCardProps) {
 
         <div
           aria-hidden="true"
-          className="absolute bottom-4 right-4 flex h-11 w-11 translate-y-3 items-center justify-center rounded-full bg-white text-[var(--brand-navy)] opacity-0 shadow-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
+          className="absolute bottom-4 right-4 flex h-11 w-11 translate-y-3 items-center justify-center rounded-full bg-[var(--brand-surface)] text-[var(--brand-navy)] opacity-0 shadow-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
         >
           <ArrowUpRight size={20} />
         </div>

@@ -10,6 +10,7 @@ import {
   HOME_ROUTE,
   SERVICES_ROUTE,
 } from "@/constants/routes";
+import ThemeToggle from "./ThemeToggle";
 
 const navLinks = [
   { name: "Home", href: HOME_ROUTE },
@@ -22,8 +23,8 @@ export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 m-0 w-full mt-4 shadow bg-white">
-      <div className="mx-auto grid h-20 max-w-[1440px] grid-cols-[auto_1fr_auto] items-center px-6 sm:px-10 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:px-16">
+    <header className="sticky top-0 z-50 m-0 py-2 w-full border-b border-[var(--brand-border)] bg-[var(--brand-surface)]/95 shadow-sm backdrop-blur">
+      <div className="mx-auto grid h-20 max-w-[1440px] grid-cols-[auto_1fr_auto] items-center sm:px-10 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] ">
         {/* Logo - Left */}
         <Link
           href={HOME_ROUTE}
@@ -37,7 +38,15 @@ export default function Header() {
               fill
               priority
               sizes="(max-width: 639px) 144px, (max-width: 1023px) 192px, (max-width: 1279px) 224px, 256px"
-              className="object-cover object-[center_41%]"
+              className="rounded object-cover object-[center_41%] dark:hidden"
+            />
+            <Image
+              src="/hawk-dark-logo.png"
+              alt="HawkTech IT Solutions"
+              fill
+              priority
+              sizes="(max-width: 639px) 144px, (max-width: 1023px) 192px, (max-width: 1279px) 224px, 256px"
+              className="hidden rounded object-cover object-[center_41%] dark:block"
             />
           </span>
         </Link>
@@ -62,9 +71,10 @@ export default function Header() {
         </nav>
 
         {/* call / Mobile Menu - Right */}
-        <div className="flex items-center justify-self-end">
+        <div className="flex items-center justify-self-end gap-2 sm:gap-3">
+          <ThemeToggle />
           <Link
-            href={CONTACT_ROUTE}
+            href="tel:+9779747968501"
             className="hidden items-center gap-2 rounded-md border border-[var(--brand-blue)] px-5 py-2 text-lg font-bold text-[var(--brand-blue)] transition-colors hover:bg-[var(--brand-blue)] hover:text-white lg:inline-flex"
           >
             <Phone className="h-6 w-6" aria-hidden="true" />
@@ -77,7 +87,7 @@ export default function Header() {
             aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-navigation"
-            className="inline-flex items-center justify-center rounded-md p-2 text-[var(--brand-navy)] hover:bg-[var(--brand-light)] lg:hidden"
+            className="inline-flex items-center justify-center rounded-md p-2 text-[var(--brand-navy)] hover:bg-[var(--brand-ice)] lg:hidden"
           >
             {isMenuOpen ? (
               <X className="h-6 w-6" />
@@ -93,22 +103,22 @@ export default function Header() {
         id="mobile-navigation"
         aria-hidden={!isMenuOpen}
         inert={!isMenuOpen}
-        className={`grid overflow-hidden bg-white transition-[grid-template-rows,opacity] duration-300 ease-in-out lg:hidden ${
+        className={`grid overflow-hidden bg-[var(--brand-surface)] transition-[grid-template-rows,opacity] duration-300 ease-in-out lg:hidden ${
           isMenuOpen
             ? "grid-rows-[1fr] opacity-100"
             : "pointer-events-none grid-rows-[0fr] opacity-0"
         }`}
       >
-        <div className="min-h-0 overflow-hidden">
+        <div className="min-h-0 overflow-hidden border-t border-[var(--brand-border)]">
           <div className="mx-auto flex max-w-[1440px] flex-col px-6 py-3 sm:px-10 lg:px-16">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
                 onClick={() => setIsMenuOpen(false)}
-                className="group rounded-md px-3 py-3 text-lg font-semibold text-[var(--brand-navy)] transition-colors duration-200 hover:bg-[var(--brand-light)]"
+                className="group rounded-md px-3 py-3 text-lg font-semibold text-[var(--brand-navy)] transition-colors duration-200 hover:bg-[var(--brand-ice)]"
               >
-                <span className="relative inline-block transition-colors duration-200 group-hover:text-[#1945E8]">
+                <span className="relative inline-block transition-colors duration-200 group-hover:text-[var(--brand-blue)]">
                   {link.name}
                   <span
                     aria-hidden="true"
@@ -119,9 +129,8 @@ export default function Header() {
             ))}
 
             <Link
-              href={CONTACT_ROUTE}
-              onClick={() => setIsMenuOpen(false)}
-              className="mt-2 rounded-lg border border-[#1945E8] bg-[#1945E8] px-3 py-3 text-center text-base font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-navy)]"
+              href="tel:+9779747968501"
+              className="mt-2 rounded-lg border border-[var(--brand-blue)] bg-[var(--brand-blue)] px-3 py-3 text-center text-base font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-navy)]"
             >
               Call Now
             </Link>

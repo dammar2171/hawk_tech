@@ -28,10 +28,10 @@ export async function generateMetadata({
   if (!service) return {};
 
   return {
-    title: `${service.title} | HawakTech`,
+      title: `${service.title} | HawkTech`,
     description: service.shortDescription,
     openGraph: {
-      title: `${service.title} | HawakTech`,
+    title: `${service.title} | HawkTech`,
       description: service.shortDescription,
       images: [service.image],
     },
@@ -55,7 +55,7 @@ export default async function ServiceDetailPage({
       {/* Hero */}
       <Hero service={service} />
       {/* Features */}
-      <Features features={service.features} icon={service.icon} />
+      <Features features={service.features} />
       {/* Process */}
       <Process process={service.process} />
       {/* techbologies */}

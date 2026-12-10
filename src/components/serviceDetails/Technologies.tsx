@@ -1,4 +1,4 @@
-import { Code2, Layers3 } from "lucide-react";
+import { Code2 } from "lucide-react";
 import type { IconType } from "react-icons";
 import {
   SiDavinciresolve,

@@ -244,7 +244,7 @@ export const services: Service[] = [
       "We turn raw footage into engaging videos for brands, businesses and digital platforms.",
     description:
       "Strong video helps people understand and remember your message. We edit raw footage into clear, polished videos for promotions, social media, events and company stories.",
-    image: "/services/graphics.jpg",
+    image: "/services/video-editing.jpg",
     icon: "Video",
     features: [
       {

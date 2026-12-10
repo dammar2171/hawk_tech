@@ -4,7 +4,7 @@ import { FaFacebookF, FaInstagram } from "react-icons/fa";
 const contactLinks = [
   {
     label: "Facebook",
-    href: "https://facebook.com/your-page",
+    href: "https://www.facebook.com/profile.php?id=61595294715084",
     icon: FaFacebookF,
     color: "bg-[#1877F2]",
     external: true,
@@ -18,14 +18,14 @@ const contactLinks = [
   },
   {
     label: "Call us",
-    href: "tel:+9779800000000",
+    href: "tel:+9779747968501",
     icon: Phone,
     color: "bg-blue-500",
     external: false,
   },
   {
     label: "Email us",
-    href: "mailto:info@hawktech.com",
+    href: "mailto:Info.hawktechit@gmail.com",
     icon: Mail,
     color: "bg-red-500",
     external: false,
@@ -36,7 +36,7 @@ export default function FloatingContact() {
   return (
     <aside
       aria-label="Quick contact"
-      className="fixed right-0 top-1/2 z-50 flex -translate-y-1/2 flex-col gap-3 rounded-l-2xl bg-white p-2 shadow-lg"
+      className="fixed right-0 top-1/2 z-50 flex -translate-y-1/2 flex-col gap-3 rounded-l-2xl border border-r-0 border-[var(--brand-border)] bg-[var(--brand-surface)] p-2 shadow-lg"
     >
       {contactLinks.map(({ label, href, icon: Icon, color, external }) => (
         <a

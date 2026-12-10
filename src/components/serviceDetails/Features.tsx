@@ -2,10 +2,9 @@ import type { ServiceFeature } from "@/types/service";
 
 interface FeaturesProps {
   features: ServiceFeature[];
-  icon: string;
 }
 
-export default function Features({ features, icon }: FeaturesProps) {
+export default function Features({ features }: FeaturesProps) {
   if (features.length === 0) return null;
 
   return (

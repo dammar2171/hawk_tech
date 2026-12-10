@@ -65,7 +65,7 @@ export default function Footer() {
                   fill
                   priority
                   sizes="(max-width: 639px) 144px, (max-width: 1023px) 192px, (max-width: 1279px) 224px, 256px"
-                  className="object-cover object-[center_36%] rounded"
+                  className="rounded object-cover object-[center_36%]"
                 />
               </span>
             </Link>
@@ -132,11 +132,11 @@ export default function Footer() {
                   aria-hidden="true"
                 />
                 <a
-                  href="tel:+9779800000000"
+                  href="tel:+9779747968501"
                   className="group inline-flex transition-colors duration-200 hover:text-white"
                 >
                   <span className="relative inline-block">
-                    +977 980-0000000
+                    +977 9747968501
                     <span
                       aria-hidden="true"
                       className="pointer-events-none absolute -bottom-1 left-0 h-0.5 w-full origin-left scale-x-0 bg-[var(--brand-blue)] transition-transform duration-200 ease-out group-hover:scale-x-100"
